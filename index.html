@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShipLog — prototype evidence, not vibes</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🚢</div><div><h1>ShipLog</h1><p>Prototype evidence, not vibes. Log real test sessions, get an honest ship / iterate verdict, export the report judges actually want to read.</p></div></header>
+<main>
+<section class="card" id="projectCard">
+<h2>1 · Your prototype</h2>
+<label>Project name <input id="pName" value="Campus Queue"></label>
+<label>Who is it for? <input id="pUser" value="Students ordering food between classes"></label>
+<label>Problem <input id="pProblem" value="Canteen queues eat the 15-minute break"></label>
+<label>Hypothesis <input id="pHyp" value="Pre-ordering cuts pickup wait under 2 minutes"></label>
+</section>
+<section class="card">
+<h2>2 · Log a test session</h2>
+<div class="grid">
+<label>Tester <input id="sTester" placeholder="e.g. Rina"></label>
+<label>Task <input id="sTask" value="Order and pay for one meal"></label>
+<label>Seconds <input id="sSeconds" type="number" min="1" value="74"></label>
+<label>Rating 1–5 <input id="sRating" type="number" min="1" max="5" value="4"></label>
+<label class="check"><input id="sSuccess" type="checkbox" checked> Task succeeded</label>
+<label>Failure / friction note <input id="sNote" placeholder="e.g. could not find pay button"></label>
+</div>
+<button id="addSession">＋ Add session</button>
+<button id="loadDemo" class="ghost">Load demo data (8 sessions)</button>
+<button id="clearAll" class="ghost danger">Clear</button>
+</section>
+<section class="card" id="results">
+<h2>3 · Evidence</h2>
+<div class="stats">
+<div><b id="stTotal">0</b><span>sessions</span></div>
+<div><b id="stRate">0%</b><span>task success</span></div>
+<div><b id="stTime">0s</b><span>avg time</span></div>
+<div><b id="stRating">0</b><span>avg rating /5</span></div>
+<div class="score"><b id="stScore">0</b><span>evidence /100</span></div>
+</div>
+<div class="bar"><div id="scoreBar"></div></div>
+<p id="verdict" class="verdict">Add sessions to get a verdict.</p>
+<h3>Top failures</h3><ul id="failures"><li>None yet</li></ul>
+<h3>Sessions</h3><div class="tablewrap"><table><thead><tr><th>Tester</th><th>Task</th><th>Result</th><th>Time</th><th>★</th><th>Note</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="card">
+<h2>4 · Iteration log</h2>
+<div class="grid">
+<label>What changed <input id="iChange" placeholder="Moved pay button above the fold"></label>
+<label>Result after retest <input id="iResult" placeholder="Success 50% → 87%, time −31s"></label>
+</div>
+<button id="addIter">＋ Add iteration</button>
+<ol id="iters"></ol>
+</section>
+<section class="card">
+<h2>5 · Export for judges</h2>
+<p>One click → Markdown evidence report (paste into Devpost / README). Works fully offline, data stays in your browser.</p>
+<button id="exportBtn">⬇ Download evidence report (.md)</button>
+<pre id="preview"></pre>
+</section>
+</main>
+<footer>ShipLog · MIT · Built solo in Indonesia with an AI coding agent (disclosed) · No account, no tracking, offline.</footer>
+<script src="logic.js"></script><script src="app.js"></script>
+</body></html>
